@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-# encoding=utf-8
 # file_name=zll.py
 
 import os
 from pathlib import Path
-from typing import List, Tuple
 
 from appdirs import user_data_dir
 from zbig import zprint
@@ -27,7 +25,7 @@ def create_config_file() -> None:
     print(f"Create file: {config_file_path}")
 
 
-def read_connections() -> Tuple[List[str], List[List[str]]]:
+def read_connections() -> tuple[list[str], list[list[str]]]:
     """Read SSH connections from configuration file.
 
     Returns:
@@ -40,7 +38,7 @@ def read_connections() -> Tuple[List[str], List[List[str]]]:
 
 # 添加 number 和打印
 def display_connections_table(
-    header: List[str], connection_data: List[List[str]]
+    header: list[str], connection_data: list[list[str]]
 ) -> None:
     """Display SSH connections in a formatted table with row numbers.
 
@@ -53,7 +51,7 @@ def display_connections_table(
     zprint.table([numbered_header] + numbered_rows, "    ")
 
 
-def connect_to_host(connection_info: List[str]) -> None:
+def connect_to_host(connection_info: list[str]) -> None:
     """Connect to SSH server with given connection info.
 
     Args:
@@ -129,7 +127,7 @@ def delete_connection(index_string: str) -> None:
     main()
 
 
-def interactive_menu(header: List[str], connection_data: List[List[str]]) -> None:
+def interactive_menu(header: list[str], connection_data: list[list[str]]) -> None:
     """Display interactive menu for SSH connection management.
 
     Args:
@@ -174,7 +172,8 @@ def interactive_menu(header: List[str], connection_data: List[List[str]]) -> Non
             return connect_to_host(matching_connections[0])
         else:
             print(
-                f"Found {len(matching_connections)} matches for '{user_input}', please select again!"
+                f"Found {len(matching_connections)} matches for "
+                f"'{user_input}', please select again!"
             )
             connection_data = matching_connections
 

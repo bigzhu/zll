@@ -13,15 +13,15 @@ keywords = ["ssh", "tool"]
 [tool.poetry.dependencies]
 python = "^3.10"
 appdirs = "^1.4.4"
-zbig = "^0.1.20"
+zbig = "^0.2.2"
 
 [tool.poetry.group.dev.dependencies]
-black = "^24.0.0"
-isort = "^5.13.0"
-mypy = "^1.0.0"
-pytest = "^8.0.0"
-pytest-cov = "^6.0.0"
-ruff = "^0.1.0"
+black = "^26.5.1"
+isort = "^8.0.1"
+mypy = "^2.1.0"
+pytest = "^9.1.1"
+pytest-cov = "^7.1.0"
+ruff = "^0.15.20"
 
 [tool.poetry.scripts]
 zll = "zll.zll:main"
@@ -67,18 +67,6 @@ ensure_newline_before_comments = true
 [tool.ruff]
 target-version = "py310"
 line-length = 88
-select = [
-    "E",  # pycodestyle errors
-    "W",  # pycodestyle warnings
-    "F",  # pyflakes
-    "I",  # isort
-    "B",  # flake8-bugbear
-    "C4", # flake8-comprehensions
-    "UP", # pyupgrade
-]
-ignore = []
-fixable = ["ALL"]
-unfixable = []
 exclude = [
     ".bzr",
     ".direnv",
@@ -102,6 +90,20 @@ exclude = [
     "node_modules",
     "venv",
 ]
+
+[tool.ruff.lint]
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
 
 [tool.pytest.ini_options]
 minversion = "6.0"
