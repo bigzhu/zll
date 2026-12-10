@@ -1,30 +1,27 @@
 [tool.poetry]
 name = "zll"
-version = "0.2.0"
+version = "0.3.0"
 description = "my ssh client"
 authors = ["bigzhu <vermiliondun@gmail.com>"]
+license = "MIT"
 readme = "README.md"
 homepage = "https://github.com/bigzhu/zll"
 repository = "https://github.com/bigzhu/zll"
 documentation = "https://github.com/bigzhu/zll"
 keywords = ["ssh", "tool"]
 
-
 [tool.poetry.dependencies]
 python = "^3.10"
-appdirs = "^1.4.4"
-zbig = "^0.2.2"
+platformdirs = "^4.3.0"
 
 [tool.poetry.group.dev.dependencies]
-black = "^26.5.1"
-isort = "^8.0.1"
 mypy = "^2.1.0"
 pytest = "^9.1.1"
 pytest-cov = "^7.1.0"
 ruff = "^0.15.20"
 
 [tool.poetry.scripts]
-zll = "zll.zll:main"
+zll = "zll.zll:cli"
 
 [build-system]
 requires = ["poetry-core"]
@@ -33,36 +30,6 @@ build-backend = "poetry.core.masonry.api"
 [tool.pyright]
 venvPath = "."
 venv = ".venv"
-
-[tool.black]
-line-length = 88
-target-version = ['py310']
-include = '\.pyi?$'
-extend-exclude = '''
-/(
-  (
-      \.eggs
-    | \.git
-    | \.hg
-    | \.mypy_cache
-    | \.tox
-    | \.venv
-    | _build
-    | buck-out
-    | build
-    | dist
-  )/
-)
-'''
-
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
-include_trailing_comma = true
-force_grid_wrap = 0
-use_parentheses = true
-ensure_newline_before_comments = true
 
 [tool.ruff]
 target-version = "py310"
@@ -104,6 +71,16 @@ select = [
 ignore = []
 fixable = ["ALL"]
 unfixable = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
 
 [tool.pytest.ini_options]
 minversion = "6.0"
